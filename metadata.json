@@ -1,0 +1,6 @@
+{
+  "name": "FDR Escala de Oração",
+  "description": "Aplicativo para gerenciamento e notificação de escala de oração do grupo Nação FDR, com integração para avisos via WhatsApp.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

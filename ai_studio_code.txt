@@ -1,0 +1,2 @@
+VITE_SUPABASE_URL=https://kynnvcaktftwvcgsedzw.supabase.co/rest/v1/
+VITE_SUPABASE_ANON_KEY=sb_publishable_PjRMfJF9U9Qz9Q96ResKCQ_mSuFp_10

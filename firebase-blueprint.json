@@ -1,0 +1,50 @@
+{
+  "entities": {
+    "Participant": {
+      "title": "Participant",
+      "description": "A person participating in the prayer scale.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Full name of the participant" },
+        "phoneNumber": { "type": "string", "description": "WhatsApp number (with 55 prefix)" },
+        "active": { "type": "boolean", "description": "Whether the person is active in the current scale" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phoneNumber"]
+    },
+    "Shift": {
+      "title": "Prayer Shift",
+      "description": "A specific time slot in the prayer scale.",
+      "type": "object",
+      "properties": {
+        "hour": { "type": "number", "description": "Hour of the day (0-23)" },
+        "participantIds": { "type": "array", "items": { "type": "string" }, "description": "IDs of participants in this shift (max 10)" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["hour", "participantIds"]
+    },
+    "Setting": {
+      "title": "App Setting",
+      "description": "Global configuration for the application.",
+      "type": "object",
+      "properties": {
+        "messageTemplate": { "type": "string", "description": "WhatsApp message template" },
+        "eventDate": { "type": "string", "description": "Date of the Encontro com Deus event" }
+      }
+    }
+  },
+  "firestore": {
+    "/participants/{participantId}": {
+      "schema": "Participant",
+      "description": "Individual member records"
+    },
+    "/schedule/{hour}": {
+      "schema": "Shift",
+      "description": "The hourly prayer schedule"
+    },
+    "/settings/config": {
+      "schema": "Setting",
+      "description": "Global config"
+    }
+  }
+}
